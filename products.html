@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | Fresh Mart – Grocery Delivery Shankernagar</title>
+    <meta name="description"
+        content="Browse 22+ fresh vegetables at Fresh Mart Shankernagar. Best prices on grocery delivery near you in Rupandehi.">
+    <meta name="keywords"
+        content="grocery delivery, mini mart near me, buy vegetables online, fresh vegetables Shankernagar">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo">🥦 FRESH<span>MART</span></a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html" class="active">Products</a>
+            <a href="offers.html">Offers</a>
+            <a href="delivery.html">Delivery Info</a>
+            <a href="contact.html">Contact</a>
+            <a href="products.html" class="cart-btn">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-count">0</span> | Rs. <span id="cart-total">0</span>
+            </a>
+        </nav>
+    </header>
+
+    <div class="page-banner">
+        <h1>🥦 All Products</h1>
+        <p>Fresh stock updated daily – 22+ varieties of vegetables</p>
+    </div>
+
+    <div class="container" style="margin-top:30px;">
+        <div class="two-col">
+
+            <!-- Products Grid -->
+            <div>
+                <div class="section-header">
+                    <h2>Daily Essentials (जरुरी तरकारीहरु)</h2>
+                    <p>Add items to your cart and order via WhatsApp</p>
+                </div>
+                <div class="grid" id="products-grid"></div>
+            </div>
+
+            <!-- Order List Panel -->
+            <div class="order-panel" id="order-panel">
+                <h3><i class="fas fa-list-check" style="color:var(--primary)"></i> Your Order</h3>
+                <div id="order-items">
+                    <p class="order-empty">No items added yet.<br>Click "Add to Cart" to start!</p>
+                </div>
+                <div class="order-total" id="order-total-row" style="display:none;">
+                    <span>Subtotal</span>
+                    <span>Rs. <span id="subtotal-val">0</span></span>
+                </div>
+                <div style="margin-top:8px;font-size:0.8rem;color:#aaa;display:none;" id="delivery-note">+ Rs. 150
+                    delivery</div>
+                <button class="btn-whatsapp" onclick="checkout()" id="checkout-btn"
+                    style="display:none;margin-top:14px;">
+                    <i class="fab fa-whatsapp"></i> ORDER ON WHATSAPP
+                </button>
+                <button onclick="clearCartAndRefresh()" id="clear-btn"
+                    style="display:none;width:100%;margin-top:8px;padding:9px;border:1.5px solid #eee;border-radius:8px;background:white;color:#e74c3c;font-weight:700;cursor:pointer;font-family:inherit;">
+                    Clear Cart
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">🥦 FRESH<span style="color:white">MART</span></a>
+                    <p>Fresh grocery delivery & mini mart near you in Shankernagar, Rupandehi.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="products.html">Products</a>
+                    <a href="offers.html">Offers</a>
+                    <a href="delivery.html">Delivery Info</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-phone"></i> 9847076207</p>
+                    <p><i class="fas fa-envelope"></i> freshmar22@gmail.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Shankernagar, Rupandehi</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Fresh Mart Shankernagar | Grocery delivery near you</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/cart.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        function renderOrderPanel() {
+            const cart = getCart();
+            const itemsEl = document.getElementById('order-items');
+            const totalRow = document.getElementById('order-total-row');
+            const subtotalVal = document.getElementById('subtotal-val');
+            const deliveryNote = document.getElementById('delivery-note');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            const clearBtn = document.getElementById('clear-btn');
+
+            if (cart.length === 0) {
+                itemsEl.innerHTML = '<p class="order-empty">No items added yet.<br>Click "Add to Cart" to start!</p>';
+                totalRow.style.display = 'none';
+                if (deliveryNote) deliveryNote.style.display = 'none';
+                checkoutBtn.style.display = 'none';
+                clearBtn.style.display = 'none';
+            } else {
+                itemsEl.innerHTML = cart.map(i => `
+            <div class="order-item">
+                <span>${i.name} <small style="color:#aaa">×${i.qty}</small></span>
+                <span style="display:flex;align-items:center;gap:8px;">
+                    Rs.${i.price * i.qty}
+                    <button class="order-remove" onclick="removeFromCart('${i.name}');renderOrderPanel();" title="Remove">×</button>
+                </span>
+            </div>`).join('');
+                subtotalVal.innerText = getCartTotal();
+                totalRow.style.display = 'flex';
+                if (deliveryNote) deliveryNote.style.display = 'block';
+                checkoutBtn.style.display = 'flex';
+                clearBtn.style.display = 'block';
+            }
+        }
+
+        function clearCartAndRefresh() {
+            if (confirm('Clear all items from cart?')) { clearCart(); renderOrderPanel(); }
+        }
+
+        // Override addToCart to also re-render panel
+        const _origAdd = addToCart;
+        window.addToCart = function (name, price) { _origAdd(name, price); renderOrderPanel(); };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('products-grid');
+            vegData.forEach(item => {
+                grid.innerHTML += `
+        <div class="card">
+            <div class="img-container">
+                <img src="${item.img}" alt="${item.name}" class="card-img" loading="lazy" onerror="this.src='https://via.placeholder.com/400x300?text=${item.name}'">
+            </div>
+            <div class="card-body">
+                <p class="name-en">${item.name}</p>
+                <p class="name-np">${item.np}</p>
+                <div class="price">Rs. ${item.price} <span class="unit">/ kg</span></div>
+                <button class="add-btn" onclick="addToCart('${item.name}', ${item.price})">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </button>
+            </div>
+        </div>`;
+            });
+            renderOrderPanel();
+        });
+    </script>
+
+</body>
+
+</html>

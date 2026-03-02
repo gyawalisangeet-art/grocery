@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Mart Shankernagar | Grocery Delivery & Mini Mart Near Me</title>
+    <meta name="description"
+        content="Fresh Mart Shankernagar – Your trusted mini mart near you. Order fresh vegetables online with fast grocery delivery in Rupandehi, Shankernagar. Fresh stock daily!">
+    <meta name="keywords"
+        content="grocery delivery, mini mart near me, fresh vegetables, online grocery Shankernagar, vegetable delivery Rupandehi">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo">🥦 FRESH<span>MART</span></a>
+        <nav>
+            <a href="index.html" class="active">Home</a>
+            <a href="products.html">Products</a>
+            <a href="offers.html">Offers</a>
+            <a href="delivery.html">Delivery Info</a>
+            <a href="contact.html">Contact</a>
+            <a href="products.html" class="cart-btn">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-count">0</span> | Rs. <span id="cart-total">0</span>
+            </a>
+        </nav>
+    </header>
+
+    <!-- Stock Ticker -->
+    <div class="stock-ticker">
+        <span class="ticker-label">🟢 FRESH STOCK</span>
+        <span class="ticker-text">🥔 Potato – Rs.50/kg &nbsp;|&nbsp; 🍅 Tomato – Rs.75/kg &nbsp;|&nbsp; 🧅 Onion –
+            Rs.60/kg &nbsp;|&nbsp; 🥕 Carrot – Rs.45/kg &nbsp;|&nbsp; 🥦 Broccoli – Rs.80/kg &nbsp;|&nbsp; 🍄 Mushroom –
+            Rs.280/kg &nbsp;|&nbsp; 🫛 Green Peas – Rs.40/kg &nbsp;|&nbsp; 🌶️ Green Chili – Rs.140/kg</span>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Freshest Veggies<br>Delivered to Your <span>Door</span></h1>
+            <p>Your trusted mini mart in Shankernagar, Rupandehi. Order fresh, organic produce online and get fast
+                delivery right to your home.</p>
+            <div class="hero-btns">
+                <a href="products.html" class="btn-primary"><i class="fas fa-shopping-basket"></i> Shop Now</a>
+                <a href="offers.html" class="btn-secondary"><i class="fas fa-tags"></i> Weekly Deals</a>
+            </div>
+        </div>
+        <div class="hero-emoji">🛒</div>
+    </section>
+
+    <div class="container">
+
+        <!-- Categories -->
+        <div class="section-header" style="margin-top:40px;">
+            <h2>Shop By Category</h2>
+            <p>Find what you need quickly</p>
+        </div>
+        <div class="categories">
+            <a href="products.html" class="cat-card">
+                <div class="cat-icon">🥔</div>
+                <div class="cat-name">Root Veggies</div>
+            </a>
+            <a href="products.html" class="cat-card">
+                <div class="cat-icon">🥬</div>
+                <div class="cat-name">Leafy Greens</div>
+            </a>
+            <a href="products.html" class="cat-card">
+                <div class="cat-icon">🍅</div>
+                <div class="cat-name">Fruits & Gourds</div>
+            </a>
+            <a href="products.html" class="cat-card">
+                <div class="cat-icon">🧄</div>
+                <div class="cat-name">Spices & Herbs</div>
+            </a>
+            <a href="offers.html" class="cat-card">
+                <div class="cat-icon">🏷️</div>
+                <div class="cat-name">Today's Deals</div>
+            </a>
+            <a href="delivery.html" class="cat-card">
+                <div class="cat-icon">🛵</div>
+                <div class="cat-name">Fast Delivery</div>
+            </a>
+        </div>
+
+        <!-- Featured Products (show first 6) -->
+        <div class="section-header" style="margin-top:40px;">
+            <h2>Daily Essentials</h2>
+            <p>Hand-picked fresh stock – updated every morning</p>
+        </div>
+        <div class="grid" id="featured-grid"></div>
+        <div style="text-align:center;margin-top:24px;">
+            <a href="products.html" class="btn-primary" style="display:inline-flex;">View All Products <i
+                    class="fas fa-arrow-right" style="margin-left:8px;"></i></a>
+        </div>
+
+        <!-- Why Us -->
+        <div class="section-header" style="margin-top:50px;">
+            <h2>Why Choose Fresh Mart?</h2>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <div class="step-num"><i class="fas fa-leaf"></i></div>
+                <h3>100% Fresh</h3>
+                <p>Daily fresh stock sourced directly from local farms in Rupandehi.</p>
+            </div>
+            <div class="step">
+                <div class="step-num"><i class="fas fa-truck"></i></div>
+                <h3>Fast Delivery</h3>
+                <p>Same-day delivery within Shankernagar area. Flat Rs. 150 charge.</p>
+            </div>
+            <div class="step">
+                <div class="step-num"><i class="fab fa-whatsapp"></i></div>
+                <h3>Easy Ordering</h3>
+                <p>Add to cart and order directly via WhatsApp. No app needed!</p>
+            </div>
+            <div class="step">
+                <div class="step-num"><i class="fas fa-tags"></i></div>
+                <h3>Best Prices</h3>
+                <p>Weekly deals and special discounts every Monday and Thursday.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">🥦 FRESH<span style="color:white">MART</span></a>
+                    <p>Your trusted mini mart near you in Shankernagar, Rupandehi. Providing fresh, organic grocery
+                        delivery since 2022.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="products.html">Products</a>
+                    <a href="offers.html">Offers</a>
+                    <a href="delivery.html">Delivery Info</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-phone"></i> 9847076207</p>
+                    <p><i class="fas fa-envelope"></i> freshmar22@gmail.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Shankernagar, Rupandehi</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Fresh Mart Shankernagar | Best grocery delivery & mini mart near you in Rupandehi</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/cart.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('featured-grid');
+            if (grid) {
+                vegData.slice(0, 6).forEach(item => {
+                    grid.innerHTML += `
+            <div class="card">
+                <div class="img-container">
+                    <img src="${item.img}" alt="${item.name}" class="card-img" loading="lazy">
+                </div>
+                <div class="card-body">
+                    <p class="name-en">${item.name}</p>
+                    <p class="name-np">${item.np}</p>
+                    <div class="price">Rs. ${item.price} <span class="unit">/ kg</span></div>
+                    <button class="add-btn" onclick="addToCart('${item.name}', ${item.price})">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                </div>
+            </div>`;
+                });
+            }
+        });
+    </script>
+
+</body>
+
+</html>
